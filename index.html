@@ -6,29 +6,32 @@
 <title>Vigenere Cipher - Made by Meerab</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0f172a;color:#e2e8f0;font-family:Arial,sans-serif;padding:15px}
-.top{background:#1e293b;border-radius:15px;padding:20px;text-align:center}
-.top h1{color:#38bdf8;margin:0}
-.top p{color:#94a3b8}
-.card{background:#1e293b;border-radius:15px;padding:18px;margin-top:15px}
-.card h2{text-align:center;color:#38bdf8;margin-top:0}
-.card h3{color:#4ade80;margin-bottom:5px}
-.card p{color:#cbd5e1;line-height:1.6;font-size:14px}
-input,select,textarea{width:100%;padding:11px;margin:8px 0;border-radius:10px;border:none;outline:none}
-button{width:100%;padding:12px;background:#38bdf8;color:#0f172a;border:none;border-radius:10px;font-weight:bold;font-size:16px}
-#result{background:#0f172a;padding:12px;border-radius:10px;margin-top:10px;word-break:break-word;color:#4ade80;font-weight:bold}
-.footer{text-align:center;color:#4ade80;font-weight:bold;padding:15px}
+body{margin:0;background:#0a0f1e;color:#e2e8f0;font-family:'Segoe UI',Arial,sans-serif;padding:15px}
+.top{background:linear-gradient(135deg,#6d28d9,#2563eb,#06b6d4);border-radius:20px;padding:25px;text-align:center;box-shadow:0 10px 30px rgba(37,99,235,0.4)}
+.top h1{margin:0;font-size:30px;letter-spacing:1px}
+.top p{opacity:0.9}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;border-radius:12px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.95);outline:none;font-size:14px}
+button{width:100%;padding:13px;background:#0a0f1e;color:white;border:2px solid white;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer}
+#result{background:#0a0f1e;padding:13px;border-radius:12px;margin-top:10px;word-break:break-word;color:#22d3ee;font-weight:bold;border:1px solid #22d3ee}
+.card{background:#111c33;border:1px solid #1e3a8a;border-radius:18px;padding:20px;margin-top:16px;box-shadow:0 5px 20px rgba(0,0,0,0.3)}
+.card h2{text-align:center;color:#a78bfa;margin-top:0;font-size:22px}
+.card h3{color:#22d3ee;margin-bottom:5px}
+.card p{color:#cbd5e1;line-height:1.7;font-size:14px}
+.badge{display:inline-block;background:rgba(255,255,255,0.2);padding:5px 12px;border-radius:20px;font-size:12px;margin:3px}
+.footer{text-align:center;color:#a78bfa;font-weight:bold;padding:18px}
 </style>
 </head>
 <body>
 
 <div class="top">
-<h1>Vigenere Cipher</h1>
-<p>Encrypt & Decrypt Secret Messages | InfoSec Project</p>
+<h1>🔐 VIGENERE CIPHER</h1>
+<p>Encrypt & Decrypt Secret Messages</p>
+<span class="badge">InfoSec Project</span> <span class="badge">By Meerab</span> <span class="badge">Polyalphabetic Cipher</span>
+<br><br>
 <input id="text" placeholder="Type Message e.g. HELLO">
 <input id="key" value="KEY" placeholder="Type Key e.g. KEY">
 <select id="mode"><option value="enc">Encrypt</option><option value="dec">Decrypt</option></select>
-<button onclick="convert()">Convert</button>
+<button onclick="convert()">CONVERT →</button>
 <div id="result">Your result will appear here...</div>
 </div>
 
@@ -122,7 +125,7 @@ button{width:100%;padding:12px;background:#38bdf8;color:#0f172a;border:none;bord
 4. Base concept for modern ciphers.</p>
 </div>
 
-<div class="footer">Made with 💖 by Meerab</div>
+<div class="footer">Made with 💜 by Meerab | Vigenere Cipher Project</div>
 
 <script>
 function convert(){
