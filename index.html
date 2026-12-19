@@ -3,68 +3,110 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vigenere Cipher</title>
+<title>Vigenere Cipher - by Meerab</title>
 <style>
-body{font-family:Arial; background:#f0f2f5; display:flex; justify-content:center; padding:20px}
-.box{background:white; padding:25px; border-radius:15px; width:100%; max-width:500px; box-shadow:0 4px 15px rgba(0,0,0,0.1)}
-h2{text-align:center; color:#6a11cb}
-label{font-weight:bold; margin-top:15px; display:block}
-input, textarea, select{width:100%; padding:10px; margin-top:5px; border:1px solid #ccc; border-radius:8px; box-sizing:border-box}
-button{width:48%; padding:12px; margin-top:15px; border:none; border-radius:8px; color:white; font-weight:bold; cursor:pointer}
-.encrypt{background:#6a11cb}
-.decrypt{background:#2575fc}
-#output{background:#f8f9fa; padding:12px; margin-top:15px; border-radius:8px; min-height:40px; word-wrap:break-word; border:1px dashed #aaa}
+  *{box-sizing:border-box; font-family:'Segoe UI', Arial, sans-serif;}
+  body{
+    margin:0; min-height:100vh;
+    background: linear-gradient(135deg, #ff9ec6 0%, #ffc2dd 30%, #aee7ff 70%, #7cc8ff 100%);
+    display:flex; align-items:center; justify-content:center; padding:20px;
+  }
+  .card{
+    background:white; width:100%; max-width:520px;
+    border-radius:28px; padding:32px 28px 22px;
+    box-shadow: 0 20px 50px rgba(255, 90, 160, 0.35);
+    border: 3px solid #ffb3d1;
+  }
+  .badge{
+    display:inline-block; background:#e0f4ff; color:#0090d6;
+    padding:6px 14px; border-radius:20px; font-size:13px; font-weight:700;
+    border:1px solid #9adfff;
+  }
+  h1{ margin:12px 0 4px; font-size:32px; color:#e83e8c; line-height:1.1; }
+  h1 span{ color:#0090d6; }
+  p.sub{ color:#777; margin:0 0 20px; font-size:15px; }
+  label{ font-weight:700; color:#444; font-size:14px; display:block; margin:14px 0 6px; }
+  input, select, textarea{
+    width:100%; padding:13px 14px; border:2px solid #ffd1e3;
+    border-radius:14px; font-size:16px; outline:none; background:#fff9fb;
+  }
+  input:focus, select:focus, textarea:focus{ border-color:#ff6eb4; background:white; }
+  .row{ display:flex; gap:12px; }
+  .row > div{ flex:1; }
+  button{
+    width:100%; margin-top:20px; padding:15px;
+    background: linear-gradient(90deg, #ff5da2, #00a8e8);
+    color:white; border:none; border-radius:14px;
+    font-size:18px; font-weight:800; cursor:pointer;
+    box-shadow: 0 8px 20px rgba(255,93,162,0.4);
+  }
+  button:active{ transform:scale(0.98); }
+  #resultBox{
+    margin-top:20px; background:#eaf8ff; border:2px dashed #7cc8ff;
+    border-radius:14px; padding:16px; text-align:center;
+  }
+  #resultBox small{ color:#0090d6; font-weight:700; letter-spacing:1px; }
+  #result{ font-size:26px; font-weight:800; color:#e83e8c; word-break:break-all; margin-top:4px; min-height:32px; }
+  .footer{ text-align:center; margin-top:18px; color:#999; font-size:13px; }
+  .footer b{ color:#ff5da2; }
 </style>
 </head>
 <body>
-<div class="box">
-<h2>Vigenere Cipher</h2>
-<label>Message:</label>
-<textarea id="text" rows="3" placeholder="Enter your message"></textarea>
-<label>Key:</label>
-<input type="text" id="key" placeholder="Enter key e.g. LEMON">
-<label>Mode:</label>
-<select id="mode">
-<option value="encrypt">Encrypt</option>
-<option value="decrypt">Decrypt</option>
-</select>
-<div style="display:flex; justify-content:space-between">
-<button class="encrypt" onclick="process()">Convert</button>
-<button class="decrypt" onclick="clearAll()">Clear</button>
+<div class="card">
+  <span class="badge">✨ CLASS PROJECT • CRYPTOGRAPHY ✨</span>
+  <h1>Vigenere <span>Cipher</span></h1>
+  <p class="sub">Apna secret message encrypt aur decrypt karo 💌</p>
+
+  <label>Message</label>
+  <textarea id="message" rows="2" placeholder="e.g. HELLO"></textarea>
+
+  <div class="row">
+    <div>
+      <label>Key</label>
+      <input id="key" placeholder="e.g. LEMON" value="LEMON">
+    </div>
+    <div>
+      <label>Mode</label>
+      <select id="mode">
+        <option value="encrypt">Encrypt 🔒</option>
+        <option value="decrypt">Decrypt 🔓</option>
+      </select>
+    </div>
+  </div>
+
+  <button onclick="convert()">Convert →</button>
+
+  <div id="resultBox">
+    <small>RESULT</small>
+    <div id="result">—</div>
+  </div>
+
+  <div class="footer">Made with 💖 by <b>Meerab</b> | Pink • Sky Blue • White</div>
 </div>
-<label>Result:</label>
-<div id="output"></div>
-</div>
+
 <script>
-function vigenere(text, key, encrypt){
-  key = key.toUpperCase().replace(/[^A-Z]/g,'');
-  if(!key) return "Please enter a valid key (A-Z only)";
-  let result = ""; let j = 0;
-  for(let i=0;i<text.length;i++){
-    let c = text[i];
-    if(/[a-zA-Z]/.test(c)){
-      let isUpper = c === c.toUpperCase();
-      let base = isUpper ? 65 : 97;
-      let p = c.toUpperCase().charCodeAt(0)-65;
-      let k = key[j % key.length].charCodeAt(0)-65;
-      let n = encrypt ? (p+k)%26 : (p-k+26)%26;
-      result += String.fromCharCode(n+base);
-      j++;
-    } else { result += c; }
-  }
-  return result;
-}
-function process(){
-  let text = document.getElementById('text').value;
-  let key = document.getElementById('key').value;
+function convert(){
+  let text = document.getElementById('message').value.toUpperCase();
+  let key = document.getElementById('key').value.toUpperCase().replace(/[^A-Z]/g,'');
   let mode = document.getElementById('mode').value;
-  let out = vigenere(text, key, mode==='encrypt');
-  document.getElementById('output').innerText = out;
-}
-function clearAll(){
-  document.getElementById('text').value='';
-  document.getElementById('key').value='';
-  document.getElementById('output').innerText='';
+  if(!key){ document.getElementById('result').innerText = 'Please enter a Key!'; return; }
+  let result = '';
+  let ki = 0;
+  for(let i=0; i<text.length; i++){
+    let c = text[i];
+    if(c >= 'A' && c <= 'Z'){
+      let k = key.charCodeAt(ki % key.length) - 65;
+      let t = c.charCodeAt(0) - 65;
+      let r;
+      if(mode === 'encrypt') r = (t + k) % 26;
+      else r = (t - k + 26) % 26;
+      result += String.fromCharCode(r + 65);
+      ki++;
+    } else {
+      result += c;
+    }
+  }
+  document.getElementById('result').innerText = result || '—';
 }
 </script>
 </body>
